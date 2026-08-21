@@ -2,7 +2,7 @@
   "program": {
     "type": "Program",
     "start": 0,
-    "end": 576,
+    "end": 903,
     "sourceType": "module",
     "hashbang": null,
     "body": [
@@ -421,6 +421,196 @@
               "start": 557,
               "end": 572,
               "name": "from_code_block",
+              "decorators": [],
+              "optional": false,
+              "typeAnnotation": null
+            },
+            "exportKind": "value"
+          }
+        ],
+        "source": null,
+        "attributes": [],
+        "exportKind": "value"
+      },
+      {
+        "type": "VariableDeclaration",
+        "start": 577,
+        "end": 781,
+        "kind": "const",
+        "declarations": [
+          {
+            "type": "VariableDeclarator",
+            "start": 583,
+            "end": 780,
+            "id": {
+              "type": "Identifier",
+              "start": 583,
+              "end": 589,
+              "name": "pseudo",
+              "decorators": [],
+              "typeAnnotation": null,
+              "optional": false
+            },
+            "init": {
+              "type": "ParenthesizedExpression",
+              "start": 592,
+              "end": 780,
+              "expression": {
+                "type": "JSXStyleElement",
+                "start": 598,
+                "end": 778,
+                "openingElement": {
+                  "type": "JSXOpeningElement",
+                  "start": 598,
+                  "end": 605,
+                  "name": {
+                    "type": "JSXIdentifier",
+                    "start": 599,
+                    "end": 604,
+                    "name": "style"
+                  },
+                  "attributes": [],
+                  "selfClosing": false,
+                  "typeArguments": null
+                },
+                "children": [
+                  {
+                    "type": "StyleSheet",
+                    "start": 605,
+                    "end": 770,
+                    "source": "\n        .card:hover::before {\n            content: 'hover';\n        }\n\n        .card > h2:first-child,\n        .title {\n            font-weight: 700;\n        }\n    "
+                  }
+                ],
+                "closingElement": {
+                  "type": "JSXClosingElement",
+                  "start": 770,
+                  "end": 778,
+                  "name": {
+                    "type": "JSXIdentifier",
+                    "start": 772,
+                    "end": 777,
+                    "name": "style"
+                  }
+                },
+                "css": "\n        .card:hover::before {\n            content: 'hover';\n        }\n\n        .card > h2:first-child,\n        .title {\n            font-weight: 700;\n        }\n    "
+              }
+            },
+            "definite": false
+          }
+        ],
+        "declare": false
+      },
+      {
+        "type": "VariableDeclaration",
+        "start": 783,
+        "end": 874,
+        "kind": "const",
+        "declarations": [
+          {
+            "type": "VariableDeclarator",
+            "start": 789,
+            "end": 873,
+            "id": {
+              "type": "Identifier",
+              "start": 789,
+              "end": 795,
+              "name": "motion",
+              "decorators": [],
+              "typeAnnotation": null,
+              "optional": false
+            },
+            "init": {
+              "type": "JSXStyleElement",
+              "start": 798,
+              "end": 873,
+              "openingElement": {
+                "type": "JSXOpeningElement",
+                "start": 798,
+                "end": 805,
+                "name": {
+                  "type": "JSXIdentifier",
+                  "start": 799,
+                  "end": 804,
+                  "name": "style"
+                },
+                "attributes": [],
+                "selfClosing": false,
+                "typeArguments": null
+              },
+              "children": [
+                {
+                  "type": "StyleSheet",
+                  "start": 805,
+                  "end": 865,
+                  "source": "@KEYFRAMES pulse { from { opacity: 0; } to { opacity: 1; } }"
+                }
+              ],
+              "closingElement": {
+                "type": "JSXClosingElement",
+                "start": 865,
+                "end": 873,
+                "name": {
+                  "type": "JSXIdentifier",
+                  "start": 867,
+                  "end": 872,
+                  "name": "style"
+                }
+              },
+              "css": "@KEYFRAMES pulse { from { opacity: 0; } to { opacity: 1; } }"
+            },
+            "definite": false
+          }
+        ],
+        "declare": false
+      },
+      {
+        "type": "ExportNamedDeclaration",
+        "start": 876,
+        "end": 902,
+        "declaration": null,
+        "specifiers": [
+          {
+            "type": "ExportSpecifier",
+            "start": 885,
+            "end": 891,
+            "local": {
+              "type": "Identifier",
+              "start": 885,
+              "end": 891,
+              "name": "motion",
+              "decorators": [],
+              "optional": false,
+              "typeAnnotation": null
+            },
+            "exported": {
+              "type": "Identifier",
+              "start": 885,
+              "end": 891,
+              "name": "motion",
+              "decorators": [],
+              "optional": false,
+              "typeAnnotation": null
+            },
+            "exportKind": "value"
+          },
+          {
+            "type": "ExportSpecifier",
+            "start": 893,
+            "end": 899,
+            "local": {
+              "type": "Identifier",
+              "start": 893,
+              "end": 899,
+              "name": "pseudo",
+              "decorators": [],
+              "optional": false,
+              "typeAnnotation": null
+            },
+            "exported": {
+              "type": "Identifier",
+              "start": 893,
+              "end": 899,
+              "name": "pseudo",
               "decorators": [],
               "optional": false,
               "typeAnnotation": null
