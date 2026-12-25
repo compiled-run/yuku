@@ -1,16 +1,16 @@
 import { expect, test } from "bun:test";
-import { core } from "@tsrx/yuku";
+import { core } from "@markless/yuku";
 import { Project } from "yuku";
 
-test("a Project with the TSRX core links an import from one .tsrx file to another", () => {
+test("a Project with the TSUI core links an import from one .tsui file to another", () => {
   const project = new Project({ core });
   const button = project.set(
-    "/app/Button.tsrx",
+    "/app/Button.tsui",
     "export function Button({ label }) @{ <button>{label}</button> }",
   );
   const app = project.set(
-    "/app/App.tsrx",
-    'import { Button } from "./Button.tsrx";\nexport function App() @{ <Button label="Save" /> }',
+    "/app/App.tsui",
+    'import { Button } from "./Button.tsui";\nexport function App() @{ <Button label="Save" /> }',
   );
 
   expect(project.diagnostics.filter((d) => d.severity === "error")).toEqual([]);

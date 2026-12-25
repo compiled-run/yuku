@@ -1,5 +1,5 @@
 declare module "#core" {
-  export const tsrx: import("yuku").Core;
+  export const dialect: import("yuku").Core;
 }
 
 declare module "#wasm" {

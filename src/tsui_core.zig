@@ -1,8 +1,8 @@
-//! TSRX as a Yuku dialect (https://yuku.fyi/parser/dialect/), following the [TSRX specification](https://tsrx.dev/specification).
+//! TSUI as a Yuku dialect (https://yuku.fyi/parser/dialect/).
 
 const std = @import("std");
 const yuku = @import("parser");
-const css = @import("tsrx_css.zig");
+const css = @import("tsui_css.zig");
 
 const ast = yuku.ast;
 const dialect = yuku.dialect;
@@ -13,9 +13,9 @@ const NodeIndex = ast.NodeIndex;
 const Parser = dialect.Parser;
 const Token = ast.Token;
 
-pub const print = @import("tsrx_print.zig").print;
+pub const print = @import("tsui_print.zig").print;
 
-pub const files: []const dialect.File = &.{.{ .extension = ".tsrx", .lang = .tsx }};
+pub const files: []const dialect.File = &.{.{ .extension = ".tsui", .lang = .tsx }};
 
 pub const Node = enum {
     code_block,
@@ -113,6 +113,11 @@ pub const Node = enum {
 
 pub fn statement(p: *Parser) Error!Claim {
     const token = p.token();
+    if (componentWord(p, token)) |word| {
+        try p.report(word, "TSUI has no `component` declarations. Write a function: " ++
+            "`function Name(props) @{ ... }`.");
+        return .failed;
+    }
     if (token.tag != .less_than and constructAt(p, token) == null) return .decline;
 
     const value = try p.parseExpression(ast.Precedence.Lowest) orelse return .failed;
@@ -127,6 +132,21 @@ pub fn statement(p: *Parser) Error!Claim {
     ));
 }
 
+/// The `component` of `component Name`, which no valid statement starts with.
+fn componentWord(p: *const Parser, first: Token) ?ast.Span {
+    var word = first;
+    if (word.tag == .@"export") word = p.tokenAt(word.span.end);
+    if (word.tag == .default) word = p.tokenAt(word.span.end);
+    if (word.tag != .identifier or !isWord(p, word, "component")) return null;
+    const name = p.tokenAt(word.span.end);
+    if (!name.tag.isIdentifierLike() or name.hasLineTerminatorBefore()) return null;
+    // `component as Type` and the like are expressions
+    for ([_][]const u8{ "as", "satisfies", "in", "instanceof" }) |operator_word| {
+        if (isWord(p, name, operator_word)) return null;
+    }
+    return word.span;
+}
+
 pub fn expression(p: *Parser) Error!Claim {
     const token = p.token();
     const value = switch (token.tag) {
@@ -134,7 +154,7 @@ pub fn expression(p: *Parser) Error!Claim {
         .less_than => if (startsArrow(p, token)) return .decline else try parseElement(p),
         .spread => {
             const brace = attributeBrace(p.tree().source, token.span.start) orelse return .decline;
-            try p.report(.{ .start = brace, .end = brace + 1 }, "TSRX1006: Attribute values " ++
+            try p.report(.{ .start = brace, .end = brace + 1 }, "TSUI1006: Attribute values " ++
                 "cannot be spread. Use a spread attribute (`{...props}`) instead.");
             return .failed;
         },
@@ -157,6 +177,11 @@ pub fn operator(p: *Parser, left: NodeIndex, _: u8) Error!Claim {
 
 pub fn function_body(p: *Parser) Error!Claim {
     const start = p.token().span.start;
+    if (isWord(p, p.token(), "renders") and !p.token().hasLineTerminatorBefore()) {
+        try p.report(p.token().span, "TSUI has no `renders`. Write a function with a return " ++
+            "type: `function Name(props): Type @{ ... }`.");
+        return .failed;
+    }
     if (constructAt(p, p.token()) != .code_block) return .decline;
 
     if (!try p.advance()) return .failed;
@@ -179,7 +204,7 @@ pub fn jsx_child(p: *Parser, offset: u32, parent: NodeIndex) Error!Claim {
         } else if (detachedClause(p, offset)) |clause| {
             const end = p.tokenAt(offset + 1).span.end;
             const span: ast.Span = .{ .start = offset, .end = end };
-            try reportFormat(p, span, "TSRX1012: `@{s}` must come {s}. To write it as text, " ++
+            try reportFormat(p, span, "TSUI1012: `@{s}` must come {s}. To write it as text, " ++
                 "write `&#64;{s}`.", .{ clause.word, clause.place, clause.word });
             return claimed(try p.addJsxText(span));
         },
@@ -232,7 +257,7 @@ pub fn jsx_element_name(p: *Parser) Error!Claim {
         if (colon.tag != .colon) return .decline;
         const end = p.tokenAt(colon.span.end).span.end;
         const span: ast.Span = .{ .start = token.span.start, .end = end };
-        try reportFormat(p, span, "TSRX1005: Namespaced elements are not supported in TSRX " ++
+        try reportFormat(p, span, "TSUI1005: Namespaced elements are not supported in TSUI " ++
             "templates: <{s}>.", .{spanText(p, span)});
         return .failed;
     }
@@ -250,7 +275,7 @@ pub fn jsx_element_name(p: *Parser) Error!Claim {
         if (invalidTagPart(tree, tag)) |part| try p.report(tree.span(part), dynamic_tag_error);
     }
     if (p.token().tag == .less_than) {
-        try p.report(p.token().span, "TSRX2033: A dynamic tag takes no type arguments. Declare " ++
+        try p.report(p.token().span, "TSUI2033: A dynamic tag takes no type arguments. Declare " ++
             "a typed alias before the element: `const Typed = Tag<T>;`, then `<{Typed} />`.");
     }
     return claimed(container);
@@ -267,7 +292,7 @@ pub fn module_specifier(p: *Parser) Error!Claim {
     return claimed(name);
 }
 
-const dynamic_tag_error = "TSRX2014: A dynamic tag expression must be an identifier, a " ++
+const dynamic_tag_error = "TSUI2014: A dynamic tag expression must be an identifier, a " ++
     "member access such as `props.as` or `registry[name]`, or a string literal. Compute " ++
     "anything else before the element: `const Tag = c ? Child : Fallback;`, then `<{Tag} />`.";
 
@@ -315,7 +340,7 @@ fn parseCodeBlock(p: *Parser, start: u32, rule: Rule) Error!?NodeIndex {
 fn parseTemplate(p: *Parser, rule: Rule) Error!?NodeIndex {
     const open = p.token();
     if (open.tag != .left_brace) {
-        try p.report(open.span, "TSRX1008: Expected `{` after JSX control-flow directive.");
+        try p.report(open.span, "TSUI1008: Expected `{` after JSX control-flow directive.");
         return null;
     }
 
@@ -345,10 +370,10 @@ fn parseItems(p: *Parser, items: *const dialect.List, rule: Rule) Error!?bool {
                 continue;
             },
             .@"break" => if (rule == .case) {
-                try p.report(token.span, "TSRX2008: `break` is invalid inside `@switch` cases.");
+                try p.report(token.span, "TSUI2008: `break` is invalid inside `@switch` cases.");
             },
             .@"return" => if (rule == .case) {
-                try p.report(token.span, "TSRX2009: `return` is invalid inside `@switch` cases.");
+                try p.report(token.span, "TSUI2009: `return` is invalid inside `@switch` cases.");
             },
             else => {},
         }
@@ -366,10 +391,10 @@ fn parseItems(p: *Parser, items: *const dialect.List, rule: Rule) Error!?bool {
         try items.append(item);
 
         if (output_seen) try p.report(p.tree().span(item), if (output)
-            "TSRX2011: A code block renders a single node; wrap multiple nodes or text in a " ++
+            "TSUI2011: A code block renders a single node; wrap multiple nodes or text in a " ++
                 "fragment '<>…</>'."
         else
-            "TSRX2012: Code must be at the top of '@{ }'; statements cannot follow the " ++
+            "TSUI2012: Code must be at the top of '@{ }'; statements cannot follow the " ++
                 "rendered output.");
         output_seen = output_seen or output;
         if (rule == .try_body or rule == .code_block and !output) try reportReturns(p, first);
@@ -397,8 +422,8 @@ fn reportReturns(p: *Parser, first: u32) Error!void {
             .dialect => |data| if (data.kind == .code_block or data.kind == .@"try") {
                 skipped = span;
             },
-            .return_statement => try p.report(span, "TSRX2001: Return statements are not " ++
-                "allowed inside TSRX templates. Move the return before the TSRX return value, " ++
+            .return_statement => try p.report(span, "TSUI2001: Return statements are not " ++
+                "allowed inside TSUI templates. Move the return before the TSUI return value, " ++
                 "or use conditional rendering instead."),
             else => {},
         }
@@ -421,7 +446,7 @@ fn parseContainer(p: *Parser) Error!?NodeIndex {
             .{ .jsx_expression_container = .{ .expression = value } },
             .{ .start = start, .end = p.token().span.end },
         ),
-        .semicolon => try p.report(p.token().span, "TSRX1007: TSRX expression containers do " ++
+        .semicolon => try p.report(p.token().span, "TSUI1007: TSUI expression containers do " ++
             "not use semicolons. Remove this semicolon."),
         else => try p.report(p.token().span, "Expected '}' to close the expression"),
     }
@@ -460,7 +485,7 @@ fn parseFor(p: *Parser, start: u32) Error!?NodeIndex {
 
     const left = try parseForLeft(p) orelse return null;
     if (p.token().tag != .of) {
-        try p.report(p.token().span, "TSRX2015: TSRX `@for` currently supports `for...of` " ++
+        try p.report(p.token().span, "TSUI2015: TSUI `@for` currently supports `for...of` " ++
             "loops in template output.");
         return null;
     }
@@ -482,7 +507,7 @@ fn parseFor(p: *Parser, start: u32) Error!?NodeIndex {
             key = try p.parseExpression(ast.Precedence.Lowest) orelse return null;
         }
         if (isWord(p, p.token(), "index")) {
-            try p.report(p.token().span, "TSRX1011: \"index\" must come before \"key\" in " ++
+            try p.report(p.token().span, "TSUI1011: \"index\" must come before \"key\" in " ++
                 "for-of loop");
             return null;
         }
@@ -525,7 +550,7 @@ fn parseForIndex(p: *Parser) Error!?NodeIndex {
     const index = try p.parseExpression(ast.Precedence.Lowest) orelse return null;
     const tree = p.tree();
     if (tree.data(index) != .identifier_reference) {
-        try p.report(tree.span(index), "TSRX1011: Expected identifier after \"index\" keyword");
+        try p.report(tree.span(index), "TSUI1011: Expected identifier after \"index\" keyword");
         return null;
     }
     const name = tree.data(index).identifier_reference.name;
@@ -592,7 +617,7 @@ fn parseTry(p: *Parser, start: u32) Error!?NodeIndex {
     }
     if (pending == .null and handler == .null) {
         if (try reportedBareClause(p, "pending", "try", &.{.left_brace})) return null;
-        try p.report(keyword, "TSRX1010: Missing `@catch` or `@pending` after `@try` block.");
+        try p.report(keyword, "TSUI1010: Missing `@catch` or `@pending` after `@try` block.");
         return null;
     }
     return try addNodeTo(p, .@"try", &.{ block, pending, handler }, start);
@@ -652,7 +677,7 @@ fn reportedBareClause(
     if (std.mem.findScalar(ast.TokenTag, continuations, p.tokenAt(name.span.end).tag) == null) {
         return false;
     }
-    try p.report(name.span, "TSRX1009: Expected `@" ++ word ++ "` after `@" ++ directive ++
+    try p.report(name.span, "TSUI1009: Expected `@" ++ word ++ "` after `@" ++ directive ++
         "` block.");
     return true;
 }
@@ -719,7 +744,7 @@ fn scriptEnd(p: *Parser, start: u32) Error!?usize {
             return found;
         }
         const span: ast.Span = .{ .start = @intCast(found), .end = @intCast(found + tag.len) };
-        try reportFormat(p, span, "TSRX1004: '{s}' can end a script in HTML, so a '<script>' " ++
+        try reportFormat(p, span, "TSUI1004: '{s}' can end a script in HTML, so a '<script>' " ++
             "body can't contain it. Write '<\\/{s}' instead.", .{ written, written[2..] });
     }
     return null;
@@ -736,7 +761,7 @@ fn closingTag(p: *Parser, opening: NodeIndex, offset: u32) Error!Claim {
 
     const span: ast.Span = .{ .start = offset, .end = @intCast(@min(end + 1, source.len)) };
     const found = std.mem.trim(u8, spanText(p, closing), &std.ascii.whitespace);
-    try reportFormat(p, span, "TSRX1002: Expected closing tag to match opening tag. Expected " ++
+    try reportFormat(p, span, "TSUI1002: Expected closing tag to match opening tag. Expected " ++
         "'</{s}>' but found '</{s}>'", .{ spanText(p, name), found });
     return .failed;
 }
@@ -744,7 +769,7 @@ fn closingTag(p: *Parser, opening: NodeIndex, offset: u32) Error!Claim {
 fn unclosed(p: *Parser, opening: NodeIndex) Error!Claim {
     const name = spanText(p, tagName(p.tree(), opening));
     const span = p.tree().span(opening);
-    const message = "TSRX1001: Unclosed tag '<{s}>'. Expected '</{s}>' before end of template.";
+    const message = "TSUI1001: Unclosed tag '<{s}>'. Expected '</{s}>' before end of template.";
     if (loneTypeParameter(p, span)) |parameter| {
         try reportFormat(p, span, message ++ " To write a generic arrow function, add a " ++
             "trailing comma, as in `<{s},>() => ...`.", .{ name, name, parameter });

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- The package is `@markless/yuku`. It reads `.tsui` files, and only those.
+- The error codes are `TSUInnnn`, with the same numbers as before.
+- `@markless/yuku/yuku-tsui.wasm` is the WebAssembly file.
+- `component Name(...)` and `renders` stay syntax errors, and the message now says to write a function.
+
+The versions below are from before the package had this name.
+
 ## 0.9.0
 
 `@tsrx/yuku` is now built from [Arshad Yaseen](https://github.com/arshad-yaseen)'s [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx), on Yuku 0.30. The 0.8.0 implementation is gone.

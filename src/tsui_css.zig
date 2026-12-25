@@ -1,15 +1,15 @@
-//! The CSS of a `<style>` element, read into the CSS nodes @tsrx/core reads it into.
+//! The CSS of a `<style>` element, read into CSS nodes.
 
 const std = @import("std");
 const yuku = @import("parser");
-const tsrx = @import("tsrx_core.zig");
+const grammar = @import("tsui_core.zig");
 
 const ast = yuku.ast;
 const dialect = yuku.dialect;
 
 const Error = std.mem.Allocator.Error;
 const Failure = Error || error{InvalidCss};
-const Node = tsrx.Node;
+const Node = grammar.Node;
 const NodeIndex = ast.NodeIndex;
 const Parser = dialect.Parser;
 const Span = ast.Span;
@@ -172,7 +172,7 @@ const Css = struct {
             const combinator: NodeIndex = if (closed) .null else try css.parseCombinator();
             if (!closed and combinator == .null) continue;
 
-            // like @tsrx/core, a combinator drops the empty selector before it
+            // a combinator drops the empty selector before it
             const relative: NodeIndex = if (closed or selectors.items().len > 1)
                 try css.add(.relative_selector, selectors.items(), relative_start, end)
             else
@@ -400,7 +400,7 @@ const Css = struct {
         var quote: u8 = 0;
         var url = false;
         var index = from;
-        while (tsrx.findAny(source, index, "\\\"'();{}")) |found| : (index += 1) {
+        while (grammar.findAny(source, index, "\\\"'();{}")) |found| : (index += 1) {
             index = @intCast(found);
             switch (source[index]) {
                 '\\' => index += 1,
@@ -492,7 +492,7 @@ const Css = struct {
 
     fn fail(css: *Css, comptime message: []const u8) Failure {
         const end = @min(css.index + 1, css.source.len);
-        try css.p.report(.{ .start = css.index, .end = @intCast(end) }, "TSRX3013: " ++ message);
+        try css.p.report(.{ .start = css.index, .end = @intCast(end) }, "TSUI3013: " ++ message);
         return error.InvalidCss;
     }
 };

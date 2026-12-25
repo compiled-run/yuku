@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import type { SourceFile } from "yuku";
-import { parse, print } from "@tsrx/yuku";
+import { parse, print } from "@markless/yuku";
 
 const errors = ({ diagnostics }: SourceFile) =>
   diagnostics.filter((d) => d.severity === "error").map((d) => d.message);

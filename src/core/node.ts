@@ -1,7 +1,7 @@
 import { Core } from "yuku";
-import wasm from "../../zig-out/bin/yuku-tsrx.wasm";
+import wasm from "../../zig-out/bin/yuku-tsui.wasm";
 
-export const tsrx: Core = new Core({
+export const dialect: Core = new Core({
   wasm,
   addons: {
     "darwin-arm64": () => new URL("../native/darwin-arm64.node", import.meta.url),

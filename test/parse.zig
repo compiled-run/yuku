@@ -3,7 +3,7 @@ const parser = @import("parser");
 
 const testing = std.testing;
 
-test "the parser module reads TSRX into dialect nodes" {
+test "the parser module reads TSUI into dialect nodes" {
     const source =
         \\export function Card({ title }) @{
         \\  <article>

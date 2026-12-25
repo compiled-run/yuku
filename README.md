@@ -1,27 +1,27 @@
-# @tsrx/yuku
+# @markless/yuku
 
-A fast [TSRX](https://tsrx.dev) parser, analyzer, and printer, built on [Yuku](https://yuku.fyi). Maintained by [Jack Shelton](https://github.com/thejackshelton). The TSRX support is [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx), written by [Arshad Yaseen](https://github.com/arshad-yaseen), the author of Yuku.
+TSUI is TypeScript with user interface elements.
+
+This package reads and prints `.tsui` files: a fast parser, analyzer, and printer, built on [Yuku](https://yuku.fyi) and maintained by [Jack Shelton](https://github.com/thejackshelton).
 
 ```bash
-npm install yuku @tsrx/yuku
+npm install yuku @markless/yuku
 ```
-
-[Documentation](https://yuku.tsrx.dev) · [Playground](https://yuku.tsrx.dev/playground)
 
 ## Use it with `yuku`
 
-`@tsrx/yuku` is only the TSRX build of [Yuku](https://yuku.fyi). Install [`yuku`](https://www.npmjs.com/package/yuku) alongside it and import everything else from `yuku` directly. If your project has no `.tsrx` files, use `yuku` alone.
+`@markless/yuku` is only the TSUI build of [Yuku](https://yuku.fyi). Install [`yuku`](https://www.npmjs.com/package/yuku) alongside it and import everything else from `yuku` directly. If your project has no `.tsui` files, use `yuku` alone.
 
-This is all of `@tsrx/yuku`:
+This is all of `@markless/yuku`:
 
 | Export | What it is | When you need it |
 | --- | --- | --- |
-| `parse` | Parses TSRX into a Yuku `SourceFile` | Reading a `.tsrx` file |
-| `print` | Prints a TSRX file, or any node in one, back to source | Writing TSRX back out |
-| `core` | The TSRX build of Yuku, a Yuku `Core` | Passing to Yuku APIs that take one, such as `new Project({ core })` |
-| TSRX and CSS node types | `JSXCodeBlock`, `JSXForExpression`, `JSXStyleElement`, `CSSRule`, and the rest | Typing code that reads TSRX nodes |
-| `@tsrx/yuku/wasm` | Advanced. The TSRX WebAssembly as a base64 string | Rarely: building your own `Core` from `yuku`. See [Advanced](#advanced-your-own-core) |
-| `@tsrx/yuku/yuku-tsrx.wasm` | Advanced. The WebAssembly file | Rarely: serving the binary yourself |
+| `parse` | Parses TSUI into a Yuku `SourceFile` | Reading a `.tsui` file |
+| `print` | Prints a TSUI file, or any node in one, back to source | Writing TSUI back out |
+| `core` | The TSUI build of Yuku, a Yuku `Core` | Passing to Yuku APIs that take one, such as `new Project({ core })` |
+| TSUI and CSS node types | `JSXCodeBlock`, `JSXForExpression`, `JSXStyleElement`, `CSSRule`, and the rest | Typing code that reads TSUI nodes |
+| `@markless/yuku/wasm` | Advanced. The TSUI WebAssembly as a base64 string | Rarely: building your own `Core` from `yuku`. See [Advanced](#advanced-your-own-core) |
+| `@markless/yuku/yuku-tsui.wasm` | Advanced. The WebAssembly file | Rarely: serving the binary yourself |
 
 Everything else comes from `yuku`:
 
@@ -37,18 +37,16 @@ Everything else comes from `yuku`:
 
 ## Why
 
-**Fast.** 16.4x faster than the official parser, `@tsrx/core`, on the TSRX test suite. See [Benchmark](#benchmark).
+**ESTree.** The tree is ESTree, with a few nodes of its own for TSUI, a CSS tree for every `<style>`, and errors with stable `TSUInnnn` codes.
 
-**ESTree.** The tree is ESTree, with TSRX's node types as `@tsrx/core` names them, a CSS tree for every `<style>`, and errors with the `TSRXnnnn` codes `@tsrx/core` reports.
-
-**Correct.** Every TSRX source of the TSRX repository and of `@tsrx/core`'s tests parses, or fails, as `@tsrx/core` 0.13.0 parses it, except where it accepts what TypeScript rejects.
+**Tested.** Every one of the 2,823 sources in the [test suite](test/suite) parses and prints back the same, or reports an error where it should.
 
 **Anywhere.** A native addon in Node.js 16.4 or newer, Bun, and Deno on macOS, Linux, and Windows, and WebAssembly in Workers, browsers, and everywhere else.
 
 ## Usage
 
 ```ts
-import { parse, print } from "@tsrx/yuku";
+import { parse, print } from "@markless/yuku";
 
 const source = `export const List = ({ items }) => @{
   @for (const item of items; key item.id) {
@@ -67,39 +65,39 @@ file.rootScope.find("List");
 print(file).code;
 ```
 
-`parse` returns a Yuku [`SourceFile`](https://yuku.fyi/javascript/parse/): an ESTree program with TSRX's own nodes, every comment, and every diagnostic. It never throws: errors are in `diagnostics`, with the `TSRXnnnn` code `@tsrx/core` reports. With `analyze: true` the file also has its scopes, bindings, references, imports, and exports. It takes Yuku's options except `lang` and `core`, and `preserveParens` defaults to `false`, as in `@tsrx/core`.
+`parse` returns a Yuku [`SourceFile`](https://yuku.fyi/javascript/parse/): an ESTree program with TSUI's own nodes, every comment, and every diagnostic. It never throws: errors are in `diagnostics`, with a `TSUInnnn` code. With `analyze: true` the file also has its scopes, bindings, references, imports, and exports. It takes Yuku's options except `lang` and `core`, and `preserveParens` defaults to `false`.
 
-`print` prints a file, or any node in one, back to TSRX, with Yuku's print options. It keeps TypeScript as written.
+`print` prints a file, or any node in one, back to TSUI, with Yuku's print options. It keeps TypeScript as written.
 
-`core` is the TSRX build of Yuku, for Yuku APIs that take one. A `Project` links the imports and exports of many files:
+`core` is the TSUI build of Yuku, for Yuku APIs that take one. A `Project` links the imports and exports of many files:
 
 ```ts
-import { core } from "@tsrx/yuku";
+import { core } from "@markless/yuku";
 import { Project } from "yuku";
 
 const project = new Project({ core });
-project.set("/src/Button.tsrx", `export function Button({ label }) @{ <button>{label}</button> }`);
-const app = project.set("/src/App.tsrx", `import { Button } from "./Button.tsrx";\nexport function App() @{ <Button label="Save" /> }`);
+project.set("/src/Button.tsui", `export function Button({ label }) @{ <button>{label}</button> }`);
+const app = project.set("/src/App.tsui", `import { Button } from "./Button.tsui";\nexport function App() @{ <Button label="Save" /> }`);
 
-app.rootScope.find("Button")?.definition()?.file.path; // "/src/Button.tsrx"
+app.rootScope.find("Button")?.definition()?.file.path; // "/src/Button.tsui"
 ```
 
 ## Built on Yuku
 
-[Yuku](https://github.com/yuku-toolchain/yuku) is a JavaScript and TypeScript compiler toolchain written in Zig, documented at [yuku.fyi](https://yuku.fyi). TSRX is a Yuku dialect: [`src/tsrx_core.zig`](src/tsrx_core.zig) reads TSRX's syntax, [`src/tsrx_css.zig`](src/tsrx_css.zig) the CSS of each `<style>`, and [`src/tsrx_print.zig`](src/tsrx_print.zig) prints both back. Yuku parses, analyzes, and prints the JavaScript and TypeScript around them. [How it works](https://yuku.tsrx.dev/architecture/how-it-works) has the details.
+[Yuku](https://github.com/yuku-toolchain/yuku) is a JavaScript and TypeScript compiler toolchain written in Zig, documented at [yuku.fyi](https://yuku.fyi). TSUI is a Yuku dialect: [`src/tsui_core.zig`](src/tsui_core.zig) reads TSUI's syntax, [`src/tsui_css.zig`](src/tsui_css.zig) the CSS of each `<style>`, and [`src/tsui_print.zig`](src/tsui_print.zig) prints both back. Yuku parses, analyzes, and prints the JavaScript and TypeScript around them.
 
 ## Zig
 
 The same parser is a Zig module:
 
 ```bash
-zig fetch --save git+https://github.com/tsrx-org/yuku.git
+zig fetch --save git+https://github.com/compiled-run/yuku.git
 ```
 
 ```zig
 // build.zig
-const tsrx = b.dependency("yuku_tsrx", .{ .target = target, .optimize = optimize });
-my_module.addImport("parser", tsrx.module("parser"));
+const tsui = b.dependency("yuku_tsui", .{ .target = target, .optimize = optimize });
+my_module.addImport("parser", tsui.module("parser"));
 ```
 
 ```zig
@@ -109,25 +107,17 @@ defer tree.deinit();
 
 ## Advanced: your own core
 
-Most projects never need this. `parse`, `print`, and `core` load the TSRX parser on their own: the native addon in Node.js, Bun, and Deno, with the WebAssembly as the fallback, the WebAssembly embedded in the package in browsers, and the `.wasm` file in Workers and edge runtimes. Nothing needs importing to parse or print.
+Most projects never need this. `parse`, `print`, and `core` load the TSUI parser on their own: the native addon in Node.js, Bun, and Deno, with the WebAssembly as the fallback, the WebAssembly embedded in the package in browsers, and the `.wasm` file in Workers and edge runtimes. Nothing needs importing to parse or print.
 
-Two extra exports, which this package adds over yuku-tsrx, are for building your own `Core` from `yuku` or serving the binary yourself. `@tsrx/yuku/wasm` is the TSRX WebAssembly as a base64 string, the same copy of the bytes `core` uses, and `@tsrx/yuku/yuku-tsrx.wasm` is the file. For example, a browser bundle that also imports `yuku` can give yuku's own default core the TSRX binary, so it ships one parser binary instead of two.
+Two extra exports are for building your own `Core` from `yuku` or serving the binary yourself. `@markless/yuku/wasm` is the TSUI WebAssembly as a base64 string, the same copy of the bytes `core` uses, and `@markless/yuku/yuku-tsui.wasm` is the file. For example, a browser bundle that also imports `yuku` can give yuku's own default core the TSUI binary, so it ships one parser binary instead of two.
 
 ```ts
-import wasm from "@tsrx/yuku/wasm";
+import wasm from "@markless/yuku/wasm";
 import { Core, parse } from "yuku";
 
 const core = new Core({ wasm });
-parse("export const A = () => @{ <p /> }", { path: "A.tsrx", core });
+parse("export const A = () => @{ <p /> }", { path: "A.tsui", core });
 ```
-
-## Benchmark
-
-Parsing the 2,506 TSRX sources of the [test suite](test/suite) that parse, against the official parser, `@tsrx/core`, both building an ESTree AST.
-
-![Time per file to parse with @tsrx/yuku and @tsrx/core](bench/chart.svg)
-
-Median time per file over 3 runs, each in a fresh Node.js 24 process on an Apple M5 Pro, with the native addon. Run it with `bun run bench`.
 
 ## Development
 
@@ -138,15 +128,19 @@ bun install
 bun run build      # zig build && tsdown: the WebAssembly and a native addon for each platform
 bun run typecheck
 bun run test       # builds, then runs the Zig tests and the Bun tests
-bun run sync       # syncs test/suite with the TSRX repository at the release of @tsrx/core
+bun run bench      # times the parser on the test suite
 ```
 
-The test suite is every `.tsrx` file of the [TSRX repository](https://github.com/tsrx-org/tsrx) and every case in the tests of `@tsrx/core`, each expected to parse, or fail, as the official parser parses it, except where it accepts what TypeScript rejects. Every source that parses is printed, parsed again, and must print the same code.
+Every source that parses is printed, parsed again, and must print the same code.
 
 ## Thanks
 
-The TSRX dialect is [Arshad Yaseen](https://github.com/arshad-yaseen)'s [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx). He also wrote Yuku. Thank you.
+The dialect is [Arshad Yaseen](https://github.com/arshad-yaseen)'s [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx). He also wrote Yuku. Thank you.
 
 ## License
 
-MIT
+[MIT](LICENSE)
+
+## Where TSUI comes from
+
+TSUI is derived from TSRX, as it was in December 2026, and keeps its TypeScript-based syntax.

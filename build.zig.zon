@@ -1,5 +1,5 @@
 .{
-    .name = .yuku_tsrx,
+    .name = .yuku_tsui,
     .version = "0.1.0",
     .dependencies = .{
         .yuku = .{
@@ -7,7 +7,7 @@
             .hash = "yuku-0.30.0-m6raniqxEABxyAmU54WvDmij5xOneEvDrhDaQePlqs9P",
         },
     },
-    .fingerprint = 0xc799211be0d98b71,
+    .fingerprint = 0xe268972e8587f496,
     .minimum_zig_version = "0.17.0",
     .paths = .{
         "build.zig",

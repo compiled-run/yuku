@@ -1,4 +1,4 @@
 import { Core } from "yuku";
-import wasm from "../../zig-out/bin/yuku-tsrx.wasm";
+import wasm from "../../zig-out/bin/yuku-tsui.wasm";
 
-export const tsrx: Core = new Core({ wasm });
+export const dialect: Core = new Core({ wasm });

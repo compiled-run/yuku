@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   checks:
-    name: Checks
+    name: Build and check
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -49,7 +49,7 @@ jobs:
             const [{ files }] = JSON.parse(readFileSync("pack.json", "utf8"));
             const packed = new Set(files.map((file) => file.path));
             const addons = [...readFileSync("dist/core/node.js", "utf8").matchAll(/"\.\.\/(native\/[\w-]+\.node)"/g)].map((m) => "dist/" + m[1]);
-            const wanted = ["dist/index.js", "dist/index.d.ts", "dist/wasm.js", "dist/wasm.d.ts", "dist/yuku-tsrx.wasm", "dist/core/workerd.js", ...addons];
+            const wanted = ["dist/index.js", "dist/index.d.ts", "dist/wasm.js", "dist/wasm.d.ts", "dist/yuku-tsui.wasm", "dist/core/workerd.js", ...addons];
             const missing = wanted.filter((file) => !packed.has(file));
             if (addons.length !== 6 || missing.length > 0) throw new Error("missing from the package: " + (missing.join(", ") || addons.length + " addons named"));
             console.log("packed", files.length, "files, with", addons.length, "native addons");
@@ -76,26 +76,55 @@ jobs:
         run: |
           node --version
           node --input-type=module -e '
-            import { parse, print } from "@tsrx/yuku";
-            const file = parse("export const A = () => @{ <p>{x}</p> }", { path: "a.tsrx", analyze: true });
+            import { parse, print } from "@markless/yuku";
+            const file = parse("export const A = () => @{ <p>{x}</p> }", { path: "a.tsui", analyze: true });
             if (file.program.type !== "Program" || file.diagnostics.length !== 0) throw new Error("did not parse");
             if (file.rootScope.find("A") === null) throw new Error("did not analyze");
             if (!print(file).code.includes("<p>{x}</p>")) throw new Error("did not print");
             console.log("parsed on", process.version);
           '
 
-  website:
-    name: Website
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: yuku-website
+      - name: Pack
+        run: |
+          mkdir release
+          npm pack --ignore-scripts --pack-destination release
+          mv release/*.tgz release/markless-yuku.tgz
+
+      - name: Keep the package for the other systems
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: package
+          path: |
+            release/markless-yuku.tgz
+            dist
+          if-no-files-found: error
+          retention-days: 14
+
+  # the tests of the repository, and the packed package installed in an empty folder
+  systems:
+    name: ${{ matrix.os }}
+    needs: checks
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     steps:
       - name: Check out the exact revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Set up Zig 0.17.0
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: 0.17.0
+
+      - name: Set up Bun 1.4.5
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
 
       - name: Set up Node.js 24
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -103,18 +132,27 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - name: Set up Bun 1.4.5
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.4.5
-
-      # the published @tsrx/yuku pinned in yuku-website/package.json, as Vercel deploys it
       - name: Install
         run: bun install --frozen-lockfile
 
-      # parses every tsrx fence and demo, and checks the benchmark numbers against the repository
-      - name: Build
-        run: node build.mjs
+      - name: Fetch the package
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: package
 
-      - name: Open every page in Chrome
-        run: node verify.mjs
+      - name: Test the Zig module
+        run: zig build test
+
+      - name: Test
+        run: bun test
+
+      - name: Parse and print a .tsui file with the installed package
+        shell: bash
+        run: |
+          app="$RUNNER_TEMP/app"
+          mkdir "$app"
+          cp release/markless-yuku.tgz test/packed.mjs "$app"
+          cd "$app"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund ./markless-yuku.tgz
+          node packed.mjs

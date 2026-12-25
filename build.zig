@@ -6,13 +6,13 @@ pub fn build(b: *std.Build) void {
     const yuku = b.dependency("yuku", .{
         .target = target,
         .optimize = optimize,
-        .dialect = b.path("src/tsrx_core.zig"),
+        .dialect = b.path("src/tsui_core.zig"),
     });
 
     const parser = yuku.module("parser");
     b.modules.put(b.graph.arena, "parser", parser) catch @panic("OOM");
 
-    b.installArtifact(@import("yuku").addWasm(b, yuku, "yuku-tsrx"));
+    b.installArtifact(@import("yuku").addWasm(b, yuku, "yuku-tsui"));
     @import("yuku").addAddons(b, yuku);
 
     const tests = b.addTest(.{ .root_module = b.createModule(.{

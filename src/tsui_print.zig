@@ -1,5 +1,5 @@
 const yuku = @import("parser");
-const Node = @import("tsrx_core.zig").Node;
+const Node = @import("tsui_core.zig").Node;
 
 const NodeIndex = yuku.ast.NodeIndex;
 const Printer = yuku.dialect.Printer;
