@@ -8,7 +8,7 @@ Most of it is the work of [Arshad Yaseen](https://github.com/arshad-yaseen). He 
 
 The package is not on npm yet. Until it is, build it from this repository: see [Development](#development).
 
-The guide and the playground are for [yuku.markless.dev](https://yuku.markless.dev), which is not online yet.
+The guide and the playground are at [yuku.markless.dev](https://yuku.markless.dev).
 
 ## Use it with `yuku`
 
