@@ -710,6 +710,7 @@ function renderHomePage({ description }) {
     <h1 class="hero-name">${hero.name}</h1>
     <p class="hero-text">${hero.text}</p>
     <p class="hero-tagline">${hero.tagline}</p>
+    <p class="hero-tagline">TSUI is what you write <a href="https://markless.dev">Markless</a> in.</p>
     <div class="hero-actions">
       ${hero.actions.map((action) => `<a class="action action-${action.theme}" href="${action.link}">${action.text}</a>`).join('\n')}
     </div>
