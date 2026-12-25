@@ -1,3 +1,4 @@
+const std = @import("std");
 const yuku = @import("parser");
 const Node = @import("tsui_core.zig").Node;
 
@@ -5,6 +6,14 @@ const NodeIndex = yuku.ast.NodeIndex;
 const Printer = yuku.dialect.Printer;
 
 pub fn print(w: *Printer, kind: Node, children: []const NodeIndex) void {
+    const depth = w.inner.indent_depth;
+    defer w.inner.indent_depth = depth;
+    switch (kind) {
+        .code_block, .@"if", .@"for", .for_await, .@"switch", .@"try" => {
+            if (w.inner.out.pretty) w.inner.indent_depth = lineDepth(w);
+        },
+        else => {},
+    }
     switch (kind) {
         .code_block => {
             w.write("@");
@@ -87,6 +96,21 @@ pub fn print(w: *Printer, kind: Node, children: []const NodeIndex) void {
         .style_sheet => w.node(children[0]),
         else => {},
     }
+}
+
+/// How deep the line being written is indented. Yuku prints the space between elements as the
+/// source has it and does not count elements in its depth, so a block inside one starts from its line.
+fn lineDepth(w: *Printer) u32 {
+    const code = w.inner.out.code.items;
+    const start = if (std.mem.findScalarLast(u8, code, '\n')) |newline| newline + 1 else 0;
+    var tabs: u32 = 0;
+    var spaces: u32 = 0;
+    for (code[start..]) |char| switch (char) {
+        '\t' => tabs += 1,
+        ' ' => spaces += 1,
+        else => break,
+    } else spaces += w.inner.out.held_spaces; // spaces are written with the next character
+    return tabs + if (w.inner.options.indent == 0) 0 else spaces / w.inner.options.indent;
 }
 
 fn printIf(w: *Printer, keyword: []const u8, children: []const NodeIndex) void {

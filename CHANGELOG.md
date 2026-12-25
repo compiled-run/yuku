@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `print` indents the body of `@if`, `@for`, `@switch`, and `@try` inside an element from the line it starts on. It was printed as if the element was not there.
+
 ## 0.10.0
 
 - The package is `@markless/yuku`. It reads `.tsui` files, and only those.
