@@ -135,6 +135,10 @@ bun run bench      # times the parser on the test suite
 
 Every source that parses is printed, parsed again, and must print the same code.
 
+## Other frameworks
+
+TSUI is made for Markless today. If you'd like to build your own framework on it, [open an issue](https://github.com/compiled-run/yuku/issues). I'm happy to make it a shared standard.
+
 ## Credits
 
 [Arshad Yaseen](https://github.com/arshad-yaseen) wrote Yuku and the dialect this package is built from, [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx). Most of this package is his work. Thank you, Arshad.
