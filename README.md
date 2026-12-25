@@ -2,7 +2,9 @@
 
 TSUI is TypeScript with user interface elements.
 
-This package reads and prints `.tsui` files: a fast parser, analyzer, and printer, built on [Yuku](https://yuku.fyi) and maintained by [Jack Shelton](https://github.com/thejackshelton).
+This package reads and prints `.tsui` files: a fast parser, analyzer, and printer, built on [Yuku](https://yuku.fyi).
+
+Most of it is the work of [Arshad Yaseen](https://github.com/arshad-yaseen). He wrote Yuku, and he wrote [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx), the dialect this package is built from. [Jack Shelton](https://github.com/thejackshelton) maintains the package.
 
 The package is not on npm yet. Until it is, build it from this repository: see [Development](#development).
 
@@ -133,9 +135,9 @@ bun run bench      # times the parser on the test suite
 
 Every source that parses is printed, parsed again, and must print the same code.
 
-## Thanks
+## Credits
 
-The dialect is [Arshad Yaseen](https://github.com/arshad-yaseen)'s [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx). He also wrote Yuku. Thank you.
+[Arshad Yaseen](https://github.com/arshad-yaseen) wrote Yuku and the dialect this package is built from, [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx). Most of this package is his work. Thank you, Arshad.
 
 ## License
 

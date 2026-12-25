@@ -73,4 +73,4 @@ To work on Yuku and the dialect together, check Yuku out next to this repository
 
 ## Credits
 
-`@markless/yuku` is maintained by [Jack Shelton](https://github.com/thejackshelton), on [compiled-run/yuku](https://github.com/compiled-run/yuku). The TSUI dialect is [Arshad Yaseen](https://github.com/arshad-yaseen)'s [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx). He also wrote Yuku.
+Most of `@markless/yuku` is the work of [Arshad Yaseen](https://github.com/arshad-yaseen). He wrote Yuku, and he wrote [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx), the dialect this package is built from. [Jack Shelton](https://github.com/thejackshelton) maintains the package, on [compiled-run/yuku](https://github.com/compiled-run/yuku).

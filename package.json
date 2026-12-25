@@ -18,6 +18,9 @@
   "bugs": "https://github.com/compiled-run/yuku/issues",
   "license": "MIT",
   "author": "Jack Shelton <me@jackshelton.com> (https://github.com/thejackshelton)",
+  "contributors": [
+    "Arshad Yaseen (https://github.com/arshad-yaseen)"
+  ],
   "maintainers": [
     "Jack Shelton <me@jackshelton.com> (https://github.com/thejackshelton)"
   ],
