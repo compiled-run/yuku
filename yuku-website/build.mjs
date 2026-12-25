@@ -517,7 +517,7 @@ function pageMenuHtml(link) {
 const originHtml = '<p>TSUI is derived from TSRX, as it was in December 2026, and keeps its TypeScript-based syntax.</p>'
 
 const footerHtml = () => `<footer class="site-footer">
-  <p>Maintained by <a href="https://github.com/thejackshelton" target="_blank" rel="noreferrer">Jack Shelton</a>. Thanks to <a href="https://github.com/arshad-yaseen" target="_blank" rel="noreferrer">Arshad Yaseen</a> for his help. MIT licensed, on <a href="${config.repository}" target="_blank" rel="noreferrer">GitHub</a>.</p>
+  <p>Mostly the work of <a href="https://github.com/arshad-yaseen" target="_blank" rel="noreferrer">Arshad Yaseen</a>, who wrote Yuku and the dialect. Maintained by <a href="https://github.com/thejackshelton" target="_blank" rel="noreferrer">Jack Shelton</a>. MIT licensed, on <a href="${config.repository}" target="_blank" rel="noreferrer">GitHub</a>.</p>
   ${originHtml}
 </footer>`
 
@@ -742,7 +742,7 @@ function renderHomePage({ description }) {
     </ul>
   </section>
   <section class="home-credit" aria-label="Credits">
-    <p>Maintained by <a href="https://github.com/thejackshelton" target="_blank" rel="noreferrer">Jack Shelton</a>, on <a href="${config.repository}" target="_blank" rel="noreferrer">compiled-run/yuku</a>. The TSUI dialect is <a href="https://github.com/arshad-yaseen/yuku-tsrx" target="_blank" rel="noreferrer">yuku-tsrx</a>, by <a href="https://github.com/arshad-yaseen" target="_blank" rel="noreferrer">Arshad Yaseen</a>, the author of Yuku.</p>
+    <p>Mostly the work of <a href="https://github.com/arshad-yaseen" target="_blank" rel="noreferrer">Arshad Yaseen</a>: he wrote Yuku, and he wrote <a href="https://github.com/arshad-yaseen/yuku-tsrx" target="_blank" rel="noreferrer">yuku-tsrx</a>, the dialect this is built from. Maintained by <a href="https://github.com/thejackshelton" target="_blank" rel="noreferrer">Jack Shelton</a>, on <a href="${config.repository}" target="_blank" rel="noreferrer">compiled-run/yuku</a>.</p>
   </section>
   <footer class="home-footer">
     <p class="footer-links"><a href="${config.repository}" target="_blank" rel="noreferrer">GitHub<span class="visually-hidden"> (opens in new tab)</span></a> · <a href="https://yuku.fyi" target="_blank" rel="noreferrer">yuku.fyi<span class="visually-hidden"> (opens in new tab)</span></a></p>
