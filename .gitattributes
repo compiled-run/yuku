@@ -1,2 +1,5 @@
 # No line ending changes on checkout: the test sources are byte exact
 * -text
+
+# GitHub does not know TSUI yet: colour it as TSX
+*.tsui linguist-language=TSX
