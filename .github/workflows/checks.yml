@@ -65,6 +65,20 @@ jobs:
       - name: Test
         run: bun test
 
+      # the site documents the package built above and runs it in the browser
+      - name: Set up Node.js 24 for the site
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Build the site and open every page in Chrome
+        working-directory: yuku-website
+        run: |
+          bun install --frozen-lockfile
+          node build.mjs
+          node verify.mjs
+
       # the WebAssembly uses SIMD, which Node.js runs from 16.4
       - name: Run on the minimum Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
