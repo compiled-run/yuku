@@ -6,8 +6,9 @@ import { parse, print } from "@markless/yuku";
 
 const native = `dist/native/${process.platform}-${process.arch}.node`;
 const root = new URL("node_modules/@markless/yuku/", import.meta.url);
-// the package falls back to WebAssembly without a word, so load the addon by itself first
-createRequire(import.meta.url)(new URL(native, root).pathname.replace(/^\/(?=[A-Z]:)/, ""));
+// the package falls back to WebAssembly without a word, so load the addon by itself first;
+// Alpine runs with WASM=1, because the Linux addons need glibc
+if (!process.env.WASM) createRequire(import.meta.url)(new URL(native, root).pathname.replace(/^\/(?=[A-Z]:)/, ""));
 
 writeFileSync("App.tsui", "export function App({ name }) @{ <p>{name}</p> }\n");
 const file = parse(readFileSync("App.tsui", "utf8"), { path: "App.tsui", analyze: true });

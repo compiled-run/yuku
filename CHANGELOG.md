@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 - The package is `@markless/yuku`. It reads `.tsui` files, and only those.
 - The error codes start with `TSUI`, such as `TSUI1001`, with the same numbers as before.
