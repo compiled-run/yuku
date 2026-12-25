@@ -168,10 +168,10 @@ jobs:
           npm install ./markless-yuku.tgz
           node packed.mjs
 
-      - name: The same on Alpine, with the WebAssembly
+      - name: The same on Alpine
         if: matrix.system == 'linux-x64'
         run: |
-          docker run --rm --env WASM=1 --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/repo,readonly" node:24-alpine sh -ec '
+          docker run --rm --mount "type=bind,src=$GITHUB_WORKSPACE,dst=/repo,readonly" node:24-alpine sh -ec '
             mkdir /app
             cp /repo/release/markless-yuku.tgz /repo/test/packed.mjs /app
             cd /app
