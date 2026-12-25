@@ -14,7 +14,7 @@ import config from './site.config.mjs'
 const docsDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(docsDir, '..')
 const outDir = path.join(docsDir, 'dist')
-// the package built in this repository: it is not on npm yet
+// the package built in this repository
 const yukuDir = repoRoot
 const yukuVersion = JSON.parse(await readFile(path.join(yukuDir, 'package.json'), 'utf8')).version
 const REDIRECTS = config.redirects ?? {}

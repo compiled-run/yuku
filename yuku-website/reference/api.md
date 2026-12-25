@@ -7,7 +7,9 @@ description: Every export of @markless/yuku, with its signature and the TSUI and
 
 `@markless/yuku` is only the TSUI build of [Yuku](https://yuku.fyi). Use `yuku` together with it, and import everything else from `yuku` directly. If your project has no `.tsui` files, use `yuku` alone.
 
-The package is not on npm yet. Until it is, build it from [the repository](https://github.com/compiled-run/yuku), as [Work on it](/architecture/how-it-works#work-on-it) describes.
+```bash
+npm install @markless/yuku yuku
+```
 
 ## @markless/yuku
 

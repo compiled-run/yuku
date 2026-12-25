@@ -6,7 +6,9 @@ This package reads and prints `.tsui` files: a fast parser, analyzer, and printe
 
 Most of it is the work of [Arshad Yaseen](https://github.com/arshad-yaseen). He wrote Yuku, and he wrote [yuku-tsrx](https://github.com/arshad-yaseen/yuku-tsrx), the dialect this package is built from. [Jack Shelton](https://github.com/thejackshelton) maintains the package.
 
-The package is not on npm yet. Until it is, build it from this repository: see [Development](#development).
+```bash
+npm install @markless/yuku yuku
+```
 
 The guide and the playground are at [yuku.markless.dev](https://yuku.markless.dev).
 
