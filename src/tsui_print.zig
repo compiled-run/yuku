@@ -109,7 +109,7 @@ fn lineDepth(w: *Printer) u32 {
         '\t' => tabs += 1,
         ' ' => spaces += 1,
         else => break,
-    };
+    } else spaces += w.inner.out.held_spaces; // spaces are written with the next character
     return tabs + if (w.inner.options.indent == 0) 0 else spaces / w.inner.options.indent;
 }
 
