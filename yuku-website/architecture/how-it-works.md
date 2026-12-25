@@ -11,7 +11,7 @@ description: TSUI as a Yuku dialect in Zig, compiled into a native addon for eac
 
 | File | Does |
 | --- | --- |
-| [`src/tsui_core.zig`](https://github.com/compiled-run/yuku/blob/main/src/tsui_core.zig) | Reads TSUI, and reports its errors with their `TSUInnnn` codes |
+| [`src/tsui_core.zig`](https://github.com/compiled-run/yuku/blob/main/src/tsui_core.zig) | Reads TSUI, and reports its errors, many with a code such as `TSUI1001` |
 | [`src/tsui_css.zig`](https://github.com/compiled-run/yuku/blob/main/src/tsui_css.zig) | Reads the CSS of each `<style>` into rules, at-rules, declarations, and selectors |
 | [`src/tsui_print.zig`](https://github.com/compiled-run/yuku/blob/main/src/tsui_print.zig) | Prints TSUI's nodes back to source |
 

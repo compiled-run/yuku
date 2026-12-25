@@ -3,7 +3,7 @@
 ## Unreleased
 
 - The package is `@markless/yuku`. It reads `.tsui` files, and only those.
-- The error codes are `TSUInnnn`, with the same numbers as before.
+- The error codes start with `TSUI`, such as `TSUI1001`, with the same numbers as before.
 - `@markless/yuku/yuku-tsui.wasm` is the WebAssembly file.
 - `component Name(...)` and `renders` stay syntax errors, and the message now says to write a function.
 
@@ -22,7 +22,7 @@ The versions below are from before the package had this name.
 - `generate(node, options)` is now `print(fileOrNode, options)`, returning `{ code, diagnostics, map }`. It keeps TypeScript as written: the `strip` option is gone, as in Yuku 0.30 ([yuku#327](https://github.com/yuku-toolchain/yuku/issues/327)). A source map needs the file, so pass the `SourceFile`, not its program. `sourceMap` is `true` or `{ file, sourceRoot, sourcesContent }`.
 - `BindingFlags`, `walk`, `b`, and the node and semantic types come from `yuku` itself, which is now `^0.30.0`. Add it to your own dependencies to import them.
 - A `<style>` holds a parsed CSS tree: its `children` are one `StyleSheet` node with the CSS as written in `source`, and its rules, at-rules, declarations, and selectors as `@tsrx/core` names them. It was one `JSXText`.
-- The tree and the errors follow `@tsrx/core` 0.13.0, which reports more `TSRXnnnn` codes and some spans differently than 0.5.5.
+- The tree and the errors follow `@tsrx/core` 0.13.0, which reports more `TSRX` error codes and some spans differently than 0.5.5.
 
 ### Also
 
