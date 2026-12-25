@@ -6,6 +6,8 @@ This package reads and prints `.tsui` files: a fast parser, analyzer, and printe
 
 The package is not on npm yet. Until it is, build it from this repository: see [Development](#development).
 
+The guide and the playground are for [yuku.markless.dev](https://yuku.markless.dev), which is not online yet.
+
 ## Use it with `yuku`
 
 `@markless/yuku` is only the TSUI build of [Yuku](https://yuku.fyi). Use it together with [`yuku`](https://www.npmjs.com/package/yuku), and import everything else from `yuku` directly. If your project has no `.tsui` files, use `yuku` alone.

@@ -5,7 +5,7 @@ export default {
   title: 'Yuku for TSUI',
   description:
     'A fast TSUI parser, analyzer, and printer, built on Yuku. Native in Node.js, Bun, and Deno, and WebAssembly in Workers and browsers.',
-  origin: 'https://yuku.tsui.dev',
+  origin: 'https://yuku.markless.dev',
   repository: 'https://github.com/compiled-run/yuku',
   playground: '/playground',
   nav: [

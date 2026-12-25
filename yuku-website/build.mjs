@@ -1,4 +1,4 @@
-// Builds yuku.tsui.dev: Markdown in this folder to HTML in dist/. Run: node build.mjs
+// Builds yuku.markless.dev: Markdown in this folder to HTML in dist/. Run: node build.mjs
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { cp, mkdir, readFile, readdir, realpath, rename, rm, stat, writeFile } from 'node:fs/promises'

@@ -14,7 +14,7 @@
     "yuku",
     "webassembly"
   ],
-  "homepage": "https://github.com/compiled-run/yuku#readme",
+  "homepage": "https://yuku.markless.dev",
   "bugs": "https://github.com/compiled-run/yuku/issues",
   "license": "MIT",
   "author": "Jack Shelton <me@jackshelton.com> (https://github.com/thejackshelton)",
