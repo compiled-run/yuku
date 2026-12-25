@@ -606,7 +606,7 @@ const PLAYGROUND_IDLE_NOTE = 'Pick an example, or type your own TSUI. Everything
 function outputPanelHtml() {
   const tabs = [
     ['ast', 'AST', 'The program parse returns, as JSON: ESTree, with TSUI nodes such as JSXCodeBlock, JSXForExpression and JSXStyleElement.'],
-    ['diagnostics', 'Diagnostics', 'Every diagnostic, with its TSUInnnn code. The parse also reports semantic errors here.'],
+    ['diagnostics', 'Diagnostics', 'Every diagnostic, many with a code such as TSUI1001. The parse also reports semantic errors here.'],
     ['printed', 'Printed code', 'The file printed back to TSUI by print.'],
     ['semantic', 'Semantic', 'The scopes, bindings, references, imports, and exports that parse finds with analyze: true.'],
   ]

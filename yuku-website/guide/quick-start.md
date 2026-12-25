@@ -37,7 +37,7 @@ file.rootScope.find("List");
 print(file).code;
 ```
 
-- `parse` returns a file: an ESTree program, with TSUI's own node types, and every diagnostic. It never throws: errors are in `diagnostics`, each with the `TSUInnnn` code.
+- `parse` returns a file: an ESTree program, with TSUI's own node types, and every diagnostic. It never throws: errors are in `diagnostics`, many with a code such as `TSUI1001`.
 - `analyze: true` also builds Yuku's semantic model: scopes, bindings, references, imports, and exports.
 - `print` prints the file, or any node in it, back to TSUI.
 

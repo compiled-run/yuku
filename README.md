@@ -39,7 +39,7 @@ Everything else comes from `yuku`:
 
 ## Why
 
-**ESTree.** The tree is ESTree, with a few nodes of its own for TSUI, a CSS tree for every `<style>`, and errors with stable `TSUInnnn` codes.
+**Standard output.** You get an ESTree, the format most JavaScript tools already read, with a few extra nodes for TSUI and for the CSS in every `<style>`. Common TSUI mistakes have a fixed code, such as `TSUI1001` for a tag that is never closed, so your tools can look for the code instead of the message.
 
 **Tested.** Every one of the 2,823 sources in the [test suite](test/suite) parses and prints back the same, or reports an error where it should.
 
@@ -67,7 +67,7 @@ file.rootScope.find("List");
 print(file).code;
 ```
 
-`parse` returns a Yuku [`SourceFile`](https://yuku.fyi/javascript/parse/): an ESTree program with TSUI's own nodes, every comment, and every diagnostic. It never throws: errors are in `diagnostics`, with a `TSUInnnn` code. With `analyze: true` the file also has its scopes, bindings, references, imports, and exports. It takes Yuku's options except `lang` and `core`, and `preserveParens` defaults to `false`.
+`parse` returns a Yuku [`SourceFile`](https://yuku.fyi/javascript/parse/): an ESTree program with TSUI's own nodes, every comment, and every diagnostic. It never throws: errors are in `diagnostics`, many with a code such as `TSUI1001`. With `analyze: true` the file also has its scopes, bindings, references, imports, and exports. It takes Yuku's options except `lang` and `core`, and `preserveParens` defaults to `false`.
 
 `print` prints a file, or any node in one, back to TSUI, with Yuku's print options. It keeps TypeScript as written.
 

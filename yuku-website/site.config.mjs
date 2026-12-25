@@ -71,7 +71,7 @@ export default {
       icon: icon('<path d="M8 3.5H7a2 2 0 0 0-2 2V10a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4.5a2 2 0 0 0 2 2h1"/><path d="M16 20.5h1a2 2 0 0 0 2-2V14a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5.5a2 2 0 0 0-2-2h-1"/>'),
       title: 'Standard node types',
       details:
-        'ESTree, and TypeScript-ESTree for types, with a few nodes of its own for TSUI, a CSS tree for every style element, and errors with stable codes. <a href="/guide/parse">The nodes</a>',
+        'ESTree, and TypeScript-ESTree for types, with a few nodes of its own for TSUI, a CSS tree for every style element, and fixed codes for common errors. <a href="/guide/parse">The nodes</a>',
     },
     {
       icon: icon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
