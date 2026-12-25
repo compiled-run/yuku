@@ -9,7 +9,9 @@ description: Parse a component, find a binding, and print it back.
 
 ## Install
 
-The package is not on npm yet. Until it is, build it from [the repository](https://github.com/compiled-run/yuku), as [Work on it](/architecture/how-it-works#work-on-it) describes.
+```bash
+npm install @markless/yuku yuku
+```
 
 Use it together with [`yuku`](https://www.npmjs.com/package/yuku). `@markless/yuku` is only the TSUI build of Yuku: `parse`, `print`, and `core`. Everything else, such as `Project`, `walk`, `b`, `BindingFlags`, and the types, comes from `yuku`, so import it from there. If your project has no `.tsui` files, use `yuku` alone. [API](/reference/api) lists both.
 
