@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import { parse, print } from "@markless/yuku";
 import * as handedOn from "@markless/yuku/yuku";
 import * as handedOnUtils from "@markless/yuku/yuku/utils";
@@ -16,7 +17,7 @@ const file = parse(readFileSync("App.tsui", "utf8"), { path: "App.tsui", analyze
 assert.deepEqual(file.diagnostics, []);
 assert.ok(file.rootScope.find("App"));
 assert.match(print(file).code, /<p>\{name\}<\/p>/);
-const own = (path) => import(createRequire(new URL("package.json", root)).resolve(path));
+const own = (path) => import(pathToFileURL(createRequire(new URL("package.json", root)).resolve(path)).href);
 assert.deepEqual({ ...handedOn }, { ...(await own("yuku")) });
 assert.deepEqual({ ...handedOnUtils }, { ...(await own("yuku/utils")) });
 console.log("read and printed App.tsui on", process.platform, process.arch, process.version);
