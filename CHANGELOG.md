@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.11.0
 
+- `@markless/yuku/yuku` and `@markless/yuku/yuku/utils` hand on `yuku` and `yuku/utils` as they are: the same objects and the same types. A package that takes everything from here always gets the copy of Yuku that knows the TSUI node types, also when an install holds several. Importing only these entries is enough to have the TSUI nodes in `Node` and `walk`.
 - `print` indents the body of `@if`, `@for`, `@switch`, and `@try` inside an element from the line it starts on. It was printed as if the element was not there.
 
 ## 0.10.0
