@@ -21,6 +21,8 @@ This is all of it:
 | `print` | Prints a TSUI file, or any node in one, back to source | Writing TSUI back out |
 | `core` | The TSUI build of Yuku, a Yuku `Core` | Passing to Yuku APIs that take one, such as `new Project({ core })` |
 | TSUI and CSS node types | `JSXCodeBlock`, `JSXForExpression`, `JSXStyleElement`, `CSSRule`, and the rest | Typing code that reads TSUI nodes |
+| `@markless/yuku/yuku` | All of `yuku`, the same objects and types | A package others install, see [One copy of Yuku](#one-copy-of-yuku) |
+| `@markless/yuku/yuku/utils` | All of `yuku/utils` | The same |
 | `@markless/yuku/wasm` | Advanced. The TSUI WebAssembly as a base64 string | Rarely: building your own `Core` from `yuku`. See [Advanced: your own core](#advanced-your-own-core) |
 | `@markless/yuku/yuku-tsui.wasm` | Advanced. The WebAssembly file | Rarely: serving the binary yourself |
 
@@ -49,6 +51,20 @@ import { core, parse, print } from "@markless/yuku";
 | The types `ParseOptions` and `PrintOptions` | [Parse options](https://yuku.fyi/javascript/parse/#options) and [Print](https://yuku.fyi/javascript/print/) |
 
 `Node` and `PrintResult` are Yuku's types too.
+
+## One copy of Yuku
+
+The TSUI node types are added to the types of the `yuku` this package is installed with. An install can hold several copies of `yuku`, for example after an update from an older lockfile, and then `import { walk } from "yuku"` can find one that does not know them. Its `walk` then throws on the first TSUI node.
+
+If you write a package that others install, import Yuku from here. It is always the right copy:
+
+```ts
+import { core } from "@markless/yuku";
+import { Project, walk, type Node } from "@markless/yuku/yuku";
+import { is } from "@markless/yuku/yuku/utils";
+```
+
+In an app of your own, `yuku` is fine.
 
 ## Types
 

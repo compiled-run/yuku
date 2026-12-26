@@ -1,6 +1,6 @@
 {
   "name": "@markless/yuku",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "A fast TSUI parser, analyzer, and code generator, built on Yuku",
   "keywords": [
     "tsui",
@@ -33,6 +33,8 @@
   "exports": {
     ".": "./dist/index.js",
     "./wasm": "./dist/wasm.js",
+    "./yuku": "./dist/yuku.js",
+    "./yuku/utils": "./dist/yuku-utils.js",
     "./yuku-tsui.wasm": "./dist/yuku-tsui.wasm",
     "./package.json": "./package.json"
   },
